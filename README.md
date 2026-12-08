@@ -47,16 +47,16 @@ The main bundle did **not** shrink: AgentPanel is only a heading and placeholder
 
 ## Cache timing — `GET /api/v1/hubs` (node-cache, TTL 60 s)
 
-Measured with a script (fetch + `performance.now()`) against a local in-memory MongoDB, the `X-Cache` header paired with each time. Re-record with Postman for your PDF.
+Recorded with the Postman collection in `backend/swiftparcel.postman_collection.json` (requests 10 to 13), run three times with newman, Postman's command-line runner, against MongoDB Atlas. Times are the response times Postman reports, and every `X-Cache` assertion passed. Each run toggles a hub first (cache cleared), so the next GET is a MISS and the one after it a HIT.
 
 | Run | MISS (ms) | HIT (ms) |
 |---|---|---|
-| 1 | 15.00 | 1.14 |
-| 2 | 2.97 | 2.07 |
-| 3 | 3.03 | 1.87 |
-| **Average** | **7.00** | **1.69** |
+| 1 | 148 | 4 |
+| 2 | 59 | 2 |
+| 3 | 61 | 2 |
+| **Average** | **89.33** | **2.67** |
 
-A HIT skips the MongoDB query, so it is faster (run 1's MISS is also inflated by a cold first query); on local MongoDB the gap is a few ms and would be larger against a remote Atlas cluster.
+A HIT skips the MongoDB query and is served from memory, so it is about 30 times faster here; the gap is large because each MISS makes a network round trip to Atlas (run 1 also pays for a cold connection).
 
 ## Background work evidence (event-driven)
 `POST /parcels` replies 201 immediately; the 2-second SMS simulation runs afterwards:
