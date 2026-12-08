@@ -64,7 +64,7 @@ export default function BookParcelPage() {
             <option value="">{hubsLoading ? 'Loading hubs…' : 'Select a hub'}</option>
             {hubs.map((h) => (
               <option key={h._id} value={h._id} disabled={!h.isOperational}>
-                {h.name} — {h.city}
+                {h.name}, {h.city}
                 {!h.isOperational && ' (not operational)'}
               </option>
             ))}

@@ -1,10 +1,10 @@
-// Colour map for the status pill (kept inside the black / grey / terracotta palette).
+// Colour map for the status pill. The values are CSS variables defined in index.css (the theme tokens).
 const STATUS_COLORS = {
-  booked: { bg: '#f2f2f2', fg: '#111111', border: '#d4d4d4' },
-  'in-transit': { bg: '#f7e6dc', fg: '#8f4421', border: '#e9c4ae' },
-  'out-for-delivery': { bg: '#c56a3d', fg: '#ffffff', border: '#c56a3d' },
-  delivered: { bg: '#111111', fg: '#ffffff', border: '#111111' },
-  cancelled: { bg: '#ffffff', fg: '#8a8a8a', border: '#d4d4d4' },
+  booked: { bg: 'var(--status-booked-bg)', fg: 'var(--status-booked-fg)', border: 'var(--status-booked-line)' },
+  'in-transit': { bg: 'var(--status-transit-bg)', fg: 'var(--status-transit-fg)', border: 'var(--status-transit-line)' },
+  'out-for-delivery': { bg: 'var(--status-out-bg)', fg: 'var(--status-out-fg)', border: 'var(--status-out-line)' },
+  delivered: { bg: 'var(--status-delivered-bg)', fg: 'var(--status-delivered-fg)', border: 'var(--status-delivered-line)' },
+  cancelled: { bg: 'var(--status-cancelled-bg)', fg: 'var(--status-cancelled-fg)', border: 'var(--status-cancelled-line)' },
 };
 
 // Presentational only: receives data and an onCancel callback, never calls the API.

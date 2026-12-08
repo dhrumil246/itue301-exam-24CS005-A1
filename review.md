@@ -64,7 +64,9 @@ Set-1/
     └── src/
         ├── main.jsx              BrowserRouter + AuthProvider
         ├── App.jsx               routes, lazy AgentPanel + Suspense
-        ├── index.css             all styling (one file)
+        ├── tokens.css            Dose theme tokens (colours, fonts, radii, spacing)
+        ├── base.css              base rules (reset, focus ring, headings)
+        ├── index.css             component styles + status colour tokens
         ├── services/api.js       fetch wrapper
         ├── context/AuthContext.jsx
         ├── components/{NavBar,ProtectedRoute,ParcelCard}.jsx
@@ -187,8 +189,9 @@ All three use `{ timestamps: true }`. Parcel has index `{ customerId: 1, created
 | `useState` + Context for auth | Simple and explainable; paper allows it | Zustand |
 | Token in `localStorage` | Login survives refresh | In-memory only (lost on refresh); httpOnly cookie is safer against XSS but needs CSRF handling and more backend work |
 | `pre('save')` hashing hook | One place for every code path (register, seed) | Hash in each controller |
-| Single `index.css` | Few files, native CSS only | CSS modules |
-| Status pill colours from the black / grey / terracotta palette | Your design brief forbids blue and purple; the paper's colours are only an "example" | Blue/orange/purple/green/grey as in the paper |
+| Plain CSS files, no UI library | Native CSS only; the theme lives in `tokens.css`, so recolouring is one file | CSS modules, Tailwind |
+| Status pill colours are green, ink and grey (theme "Dose"); the colour-map object in `ParcelCard.jsx` holds CSS variables defined in `index.css` | The paper's blue/orange/purple/green/grey are only an "example"; one green accent keeps the UI consistent, and cancelled stays grey | Literal hex colours inside the map |
+| Google Fonts link in `index.html` (Schibsted Grotesk, Instrument Sans, DM Mono) | These are the theme's faces; the page falls back to system fonts if offline | Self-hosting the font files |
 | Agent/admin cannot use `/book` and `/my-parcels` (API returns 403) | Paper restricts these to customers | Allow all roles |
 | Port 5001 | macOS AirPlay occupies 5000 | Disable AirPlay Receiver |
 
