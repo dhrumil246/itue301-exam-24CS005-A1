@@ -21,7 +21,7 @@ SwiftParcel is a courier web app. Customers register, book parcels and see their
 | | Book → `POST /parcels`, show returned trackingId | `BookParcelPage.jsx` | Done, UI-tested |
 | | AgentPanel via `React.lazy` + `Suspense` fallback "Loading agent tools…"; non-agent → `/my-parcels` | `App.jsx`, `ProtectedRoute role="agent"` | Done, UI-tested |
 | | Bundle before/after table | `README.md` | Done (measured) |
-| | Screenshots of build chunk + Network tab on Slow 3G | — | **Not done** (you take these) |
+| | Screenshots of build chunk + Network tab on Slow 3G | — | Taken by the student for the PDF report (not stored in the repo) |
 | **Task 3** | 8 endpoints under `/api/v1/` | `backend/routes/*`, `controllers/*` | Done, 44 smoke checks |
 | | `requestLogger`, `authGuard`, `authorize`, `validateParcel`, each in its own file | `backend/middleware/*` | Done |
 | | 404 handler + global error handler (JSON, no stack) registered last | `middleware/errorHandler.js`, `server.js` | Done |
@@ -35,11 +35,11 @@ SwiftParcel is a courier web app. Customers register, book parcels and see their
 | | `/my`: filter by user, newest first, `populate` | `myParcels` | Done, tested |
 | | ValidationError → 400 list, 11000 → 409, CastError → 400 | `middleware/errorHandler.js` | Done, tested (samples in §9) |
 | **Task 5** | node-cache 60 s on `GET /hubs`, `X-Cache` MISS/HIT, invalidate on PATCH | `config/cache.js`, `controllers/hubController.js` | Done, tested |
-| | 3 MISS + 3 HIT timings + sentence | `README.md` | Done (script, not Postman) |
+| | 3 MISS + 3 HIT timings + sentence | `README.md` | Done (Postman collection run with newman against Atlas) |
 | | `events/parcelEvents.js` shared EventEmitter, `listeners/notificationListener.js` 2 s simulated SMS, errors caught | files as named | Done |
 | | 201 does not wait; log shows POST before `[NOTIFY] done` | `README.md` log excerpt | Done |
 | | Scaling analysis 3–5 lines | `README.md` | Done |
-| **Submission** | Public repo `itue301-exam-24cs005-<batch>`, commit SHA, PDF report with 7 screenshots, Google Form | — | **Not done** (you do these) |
+| **Submission** | Public repo, commit SHA, PDF report with 7 screenshots, Google Form | GitHub repo `dhrumil246/itue301-exam-24CS005-A1` | Repo is public and pushed; the PDF and the Google Form are submitted by the student |
 
 ## 2. Folder structure
 
@@ -202,7 +202,7 @@ Dependencies — backend: express, mongoose, dotenv, cors, jsonwebtoken, bcrypt,
 
 ## 9. Testing results
 
-Environment: MongoDB was not installed and Docker's daemon was off, so tests ran against a temporary in-memory MongoDB (`mongodb-memory-server`, installed outside the project). **Not tested against a real local mongod or Atlas.**
+Environment: the first round of tests ran against a temporary in-memory MongoDB (`mongodb-memory-server`, installed outside the project) because no local MongoDB was installed. The suite, the browser flow and the Postman collection were then re-run against **MongoDB Atlas** (database `swiftparcel`) and passed. Not tested against a local `mongod` install.
 
 **Automated** — `node smoke-test.js`: **44/44 checks passed**, covering register (role forced to customer, no password in response, 409 duplicate, 400 list), login 401/200, hub cache HIT/MISS and invalidation, 403/401 guards, booking 201 with server charge (135 and 52), non-operational/missing hub 400, validation 400s, weight max 400, my-parcels order + populate + isolation, cancel 403/404/200/400, status flow (skip, backward, cancelled, delivered), unknown route 404, malformed JSON 400.
 
@@ -217,8 +217,8 @@ Sample error bodies (real output):
 ```
 
 ### Known limitations / not done
-- **Not done by me (you must):** Postman screenshots, Slow-3G Network-tab screenshot, Compass screenshot, the PDF `24CS005_SetA_Report.pdf`, GitHub repo (`itue301-exam-24cs005-<your batch letter>`), commit SHA, Google Form. This folder is not a git repository yet.
-- Hub timings in the README come from a script, not Postman; re-record in Postman.
+- **Outside the repo:** the report screenshots, the PDF `24CS005_SetA_Report.pdf` and the Google Form submission are the student's own. I could not drive the Postman desktop app myself, so the README's cache timings come from the same collection run with newman (Postman's command-line runner); the student took the Postman screenshots in the app.
+- The repo name `itue301-exam-24CS005-A1` differs in case and batch suffix from the paper's example (`itue301-exam-24it045-A`); confirm the expected name with faculty.
 - Main bundle grew by ~1.6 kB with lazy loading (placeholder panel is tiny) — reported as measured.
 - AgentPanel is a placeholder as the paper specifies; agent actions (toggle hub, move status) are API-only (use Postman).
 - Responsive layout (narrow screens), keyboard/focus behaviour and the empty-DB first-run state were not checked.
